@@ -31,7 +31,9 @@ const StyledButton = styled(motion.button)`
 export default function Button({ children, variant, onClick, as, href, ...props }) {
   return (
     <StyledButton
-      as={as}
+      // `as` motion komponentini oddiy tegga almashtirib yubormasligi uchun
+      // satr berilsa uning motion versiyasini ishlatamiz (masalan 'a' → motion.a).
+      as={typeof as === 'string' ? motion[as] : as}
       href={href}
       $variant={variant}
       onClick={onClick}

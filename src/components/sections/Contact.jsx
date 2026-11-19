@@ -85,7 +85,7 @@ const HoneyPot = styled.input`
   pointer-events: none;
 `
 
-const FormCol = styled(motion.div)`
+const FormCol = styled(motion.form)`
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -198,7 +198,6 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            as="form"
             onSubmit={handleSubmit}
           >
             <Input

@@ -30,6 +30,8 @@ const Inner = styled.div`
 export default function CustomCursor() {
   useTranslation();
 
+  // Prerender (Node) paytida window yo'q — kursor faqat brauzerda kerak.
+  if (typeof window === 'undefined') return null;
   const isTouch = window.matchMedia('(hover: none)').matches;
   if (isTouch) return null;
 
